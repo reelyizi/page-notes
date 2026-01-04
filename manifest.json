@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Simple Notes",
+  "version": "1.0.0",
+  "description": "Take notes on any website. Attach notes to domains or specific URLs.",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "simple-notes@reelyizi.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+
+  "sidebar_action": {
+    "default_title": "Page Notes",
+    "default_panel": "sidebar/sidebar.html",
+    "default_icon": "icons/icon.svg",
+    "browser_style": true
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "browser_style": true
+  },
+
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+N",
+        "mac": "MacCtrl+Shift+N"
+      },
+      "description": "Toggle Page Notes sidebar"
+    }
+  },
+
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  }
+}

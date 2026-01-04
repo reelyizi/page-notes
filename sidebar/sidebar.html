@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="sidebar.css">
+  <title>Page Notes</title>
+</head>
+<body>
+  <div class="container">
+    <!-- Header with current site info and controls -->
+    <header class="header">
+      <h1 class="site-name" id="siteName">Loading...</h1>
+      <div class="controls">
+        <select id="scopeSelector" class="scope-select">
+          <option value="domain">Domain Notes</option>
+          <option value="url">Page Notes</option>
+        </select>
+        <button id="newNoteBtn" class="btn btn-primary" title="New Note">+</button>
+      </div>
+    </header>
+
+    <!-- Main content area with two-column layout -->
+    <main class="main">
+      <!-- Left: Notes list -->
+      <aside class="notes-list" id="notesList">
+        <div class="empty-state" id="emptyState">
+          <p>No notes for this site yet.</p>
+          <button id="createFirstNote" class="btn btn-secondary">Create your first note</button>
+        </div>
+        <!-- Note items will be inserted here -->
+      </aside>
+
+      <!-- Draggable divider -->
+      <div class="resizer" id="resizer"></div>
+
+      <!-- Right: Note editor -->
+      <section class="note-editor" id="noteEditor">
+        <div class="editor-placeholder" id="editorPlaceholder">
+          <p>Select a note or create a new one</p>
+        </div>
+        <div class="editor-content" id="editorContent" hidden>
+          <input type="text"
+                 id="noteTitle"
+                 class="note-title-input"
+                 placeholder="Note title..."
+                 maxlength="100">
+          <textarea id="noteContent"
+                    class="note-content-input"
+                    placeholder="Write your note here..."
+                    maxlength="10000"></textarea>
+          <div class="editor-actions">
+            <button id="deleteNoteBtn" class="btn btn-danger">Delete</button>
+            <span class="save-status" id="saveStatus">Saved</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+  <title>Page Notes Settings</title>
+</head>
+<body>
+  <div class="options-container">
+    <h1>Page Notes Settings</h1>
+
+    <section class="option-group">
+      <h2>Storage</h2>
+      <label class="option checkbox-option">
+        <input type="checkbox" id="syncEnabled">
+        <span class="option-text">
+          <strong>Sync notes across devices</strong>
+          <small>Requires Firefox Account. Notes will sync when you're logged in.</small>
+        </span>
+      </label>
+      <div class="sync-warning" id="syncWarning" hidden>
+        <p><strong>Note:</strong> Sync storage has a 100KB limit. If you have many notes, some may not sync properly.</p>
+      </div>
+    </section>
+
+    <section class="option-group">
+      <h2>Default Behavior</h2>
+      <label class="option">
+        <span class="option-label">Default note scope:</span>
+        <select id="defaultScope">
+          <option value="domain">Domain (all pages on site)</option>
+          <option value="url">Page (current URL only)</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
